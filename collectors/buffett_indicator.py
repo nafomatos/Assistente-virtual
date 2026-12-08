@@ -7,11 +7,22 @@ billions of dollars, annualised quarterly).
 
 Ratio = (Wilshire index level / GDP in billions) * 100
 
-Classification:
+Classification (fixed thresholds, used only as a fallback):
   < 80   → Undervalued
   80-100 → Fair Value
   100-140→ Overvalued
   > 140  → Extreme
+
+Primary classification is the percentile of today's ratio in the
+recorded history (logs/buffett_history.json), because the fixed 140%
+cut has been permanently triggered since 2021 (ratio 218-240% in
+May-Dec 2026 alone) and no longer discriminates:
+  percentile < 25 → Undervalued
+  percentile < 50 → Fair Value
+  percentile < 75 → Overvalued
+  percentile < 90 → High
+  percentile >=90 → Extreme
+Percentile is used once at least 30 daily values are recorded.
 
 Requires FRED_API_KEY in the environment (free key at fred.stlouisfed.org).
 Fetched once per run, not per ticker.
@@ -19,13 +30,53 @@ Fetched once per run, not per ticker.
 
 from __future__ import annotations
 
+import json
 import logging
 import os
+from pathlib import Path
+
 
 import requests
 import yfinance as yf
 
 logger = logging.getLogger(__name__)
+
+HISTORY_FILE = Path(__file__).resolve().parents[1] / "logs" / "buffett_history.json"
+MIN_HISTORY_DAYS = 30  # need this many recorded days before percentile is used
+
+
+def _load_history() -> dict:
+    try:
+        return json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_history(history: dict) -> None:
+    try:
+        HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+        HISTORY_FILE.write_text(json.dumps(history, indent=2), encoding="utf-8")
+    except Exception as e:
+        logger.warning(f"Buffett Indicator: could not save history: {e}")
+
+
+def _percentile(values: list[float], x: float) -> float:
+    if not values:
+        return 0.0
+    return sum(1 for v in values if v <= x) / len(values) * 100.0
+
+
+def _classify_by_percentile(pct: float) -> str:
+    if pct < 25:
+        return "Undervalued"
+    if pct < 50:
+        return "Fair Value"
+    if pct < 75:
+        return "Overvalued"
+    if pct < 90:
+        return "High"
+    return "Extreme"
+
 
 FRED_URL = (
     "https://api.stlouisfed.org/fred/series/observations"
@@ -93,11 +144,25 @@ def fetch_buffett_indicator() -> dict | None:
         return None
 
     ratio_pct = (wilshire / gdp_billions) * 100
+
+    # Record today's value and classify by percentile when history allows.
+    import datetime
+    history = _load_history()
+    history[datetime.date.today().isoformat()] = round(ratio_pct, 1)
+    _save_history(history)
+    values = sorted(history.values())
+    percentile = _percentile(values, ratio_pct) if len(values) >= MIN_HISTORY_DAYS else None
+    classification = (
+        _classify_by_percentile(percentile) if percentile is not None
+        else _classify(ratio_pct)
+    )
+
     return {
         "wilshire":       round(wilshire, 0),
         "gdp_billions":   round(gdp_billions, 0),
         "ratio_pct":      round(ratio_pct, 1),
-        "classification": _classify(ratio_pct),
+        "percentile":     round(percentile, 1) if percentile is not None else None,
+        "classification": classification,
     }
 
 
@@ -105,7 +170,9 @@ def format_summary(data: dict | None) -> str:
     """One-line summary for the macro context header."""
     if data is None:
         return "Buffett Indicator: unavailable"
+    pct = data.get("percentile")
+    pct_txt = f" (percentile {pct:.0f})" if pct is not None else ""
     return (
-        f"Buffett Indicator: {data['ratio_pct']:.0f}% — {data['classification']} "
+        f"Buffett Indicator: {data['ratio_pct']:.0f}% — {data['classification']}{pct_txt} "
         f"(historical avg ~120%)"
     )

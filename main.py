@@ -40,7 +40,7 @@ from analyzers.volume_analyzer import analyze_volume
 from analyzers.volume_quality import log_artifact_summary, sanitize_volume_artifacts
 from collectors.buffett_indicator import fetch_buffett_indicator
 from collectors.buffett_indicator import format_summary as format_buffett
-from collectors.equity_fear_greed import fetch_fear_greed, format_summary as format_fg
+from collectors.fear_greed import fetch_fear_greed, format_summary as format_fg
 from collectors.market_data import fetch_market_data
 from collectors.trending_tickers import fetch_trending_tickers
 from collectors.youtube_sentiment import fetch_youtube_signals
@@ -380,6 +380,7 @@ def _attach_sizing_blocks(
     classified_by_ticker = {s["ticker"]: s for s in classified_signals}
     macro_for_sizing = {
         "buffett_indicator": (buffett or {}).get("ratio_pct", 0),
+        "buffett_percentile": (buffett or {}).get("percentile"),
         "fear_greed":        (fear_greed or {}).get("score", 100),
     }
 
