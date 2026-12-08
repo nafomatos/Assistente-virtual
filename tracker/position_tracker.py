@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 TRACKER_DIR = Path(__file__).parent
 POSITIONS_FILE = TRACKER_DIR / "positions.json"
 NEUTRAL_THRESHOLD  = 2.0   # % — within this band = neutral outcome
-STOP_LOSS_THRESHOLD = 0.25  # 25% adverse move triggers early close
+STOP_LOSS_THRESHOLD = 0.10  # 10% adverse move triggers early close
 
 
 # ── persistence ────────────────────────────────────────────────────────────
