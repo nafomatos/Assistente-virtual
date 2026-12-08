@@ -40,7 +40,7 @@ from analyzers.volume_analyzer import analyze_volume
 from analyzers.volume_quality import log_artifact_summary, sanitize_volume_artifacts
 from collectors.buffett_indicator import fetch_buffett_indicator
 from collectors.buffett_indicator import format_summary as format_buffett
-from collectors.fear_greed import fetch_fear_greed, format_summary as format_fg
+from collectors.equity_fear_greed import fetch_fear_greed, format_summary as format_fg
 from collectors.market_data import fetch_market_data
 from collectors.trending_tickers import fetch_trending_tickers
 from collectors.youtube_sentiment import fetch_youtube_signals

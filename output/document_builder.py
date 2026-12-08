@@ -16,7 +16,7 @@ import math
 import os
 
 from claude_advisor.prompts import SYSTEM_PROMPT
-from collectors.fear_greed import format_summary as format_fear_greed
+from collectors.equity_fear_greed import format_summary as format_fear_greed
 from config import TICKER_NAMES
 from utils.token_optimizer import compress_signals
 
