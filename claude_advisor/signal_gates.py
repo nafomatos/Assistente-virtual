@@ -31,8 +31,10 @@ Rules (applied in order):
    one nulled by the volume-artifact containment
    (analyzers/volume_quality.py) — always fails this gate.
 3. Sustained-extension gate (Part 4, secondary):
-   requires price_extension_200d > 0.60 (single name) / 0.40 (index)
-   AND sustained_days_60 >= 30.  Otherwise → ``institutional_rebalancing`` / ``wait``.
+   requires price_extension_200d > 0.40 (single name) / 0.40 (index)
+   AND sustained_days_60 >= 15.  Otherwise → ``institutional_rebalancing`` / ``wait``.
+   (Relaxed from 0.60/30 in Dec 2026: backtest over 363 signal rows in
+   130 reports showed the old gate passed only 6.9% of rows vs 10.2%.)
 4. Macro fear cap (Part 3):
    any signal still classified ``bubble_forming`` when Fear & Greed < 35 has
    its confidence capped at 5 — below the actionable short threshold of 6, so
@@ -59,9 +61,9 @@ WAIT_CLASSIFICATION  = "institutional_rebalancing"
 WAIT_RECOMMENDATION  = "wait"
 
 SHORT_VOL_DIST_MIN    = 1.0    # down÷up volume must exceed this for a real short
-SHORT_EXT_MIN_SINGLE  = 0.60   # price_extension_200d for a single name
+SHORT_EXT_MIN_SINGLE  = 0.40   # price_extension_200d for a single name
 SHORT_EXT_MIN_INDEX   = 0.40   # price_extension_200d for a broad index/ETF
-SHORT_SUSTAINED_MIN   = 30     # sustained_days_60 floor
+SHORT_SUSTAINED_MIN   = 15     # sustained_days_60 floor
 
 MACRO_FEAR_CAP_THRESHOLD = 35  # Fear & Greed strictly below this caps bubble conf
 MACRO_BUBBLE_CONF_CAP    = 5   # capped confidence (below MIN_SHORT_CONFIDENCE)
@@ -74,7 +76,8 @@ MIN_SHORT_CONFIDENCE = 6
 MIN_LONG_CONFIDENCE  = 7
 
 AI_HW_SECTOR            = "semis"
-AI_HW_BUFFETT_THRESHOLD = 200.0  # Buffett Indicator % above which AI-hw rule arms
+AI_HW_BUFFETT_THRESHOLD = 200.0  # fallback Buffett % (used only when no percentile is available)
+AI_HW_BUFFETT_PERCENTILE = 90.0   # Buffett percentile above which AI-hw rule arms
 AI_HW_Z200_THRESHOLD    = 2.0    # |z200| above which the move is "elevated"
 
 INDEX_SECTOR = "etfs_broad"
@@ -94,6 +97,18 @@ def _fear_greed_score(macro: dict | None) -> int | None:
         fg = fg.get("score")
     if isinstance(fg, (int, float)):
         return int(fg)
+    return None
+
+
+def _buffett_percentile(macro: dict | None) -> float | None:
+    """Pull the Buffett percentile out of a macro dict, if the collector recorded one."""
+    if not macro:
+        return None
+    b = macro.get("buffett", macro.get("buffett_indicator"))
+    if isinstance(b, dict):
+        b = b.get("percentile")
+    if isinstance(b, (int, float)):
+        return float(b)
     return None
 
 
@@ -179,13 +194,18 @@ def gate_signal(
 
     fg        = _fear_greed_score(macro)
     buffett   = _buffett_pct(macro)
+    buffett_pctile = _buffett_percentile(macro)
+    ai_hw_armed = (
+        (buffett_pctile is not None and buffett_pctile > AI_HW_BUFFETT_PERCENTILE)
+        or (buffett_pctile is None and buffett is not None and buffett > AI_HW_BUFFETT_THRESHOLD)
+    )
 
     # ── Rule 1: AI-hardware-in-bull reclassification ─────────────────────────
     # z200 must be elevated to the UPSIDE: a deeply negative z200 is a crash,
     # not institutional AI-capex demand, and must not arm this rule.
     if (
         sector == AI_HW_SECTOR
-        and buffett is not None and buffett > AI_HW_BUFFETT_THRESHOLD
+        and ai_hw_armed
         and z200 is not None and z200 >= AI_HW_Z200_THRESHOLD
         and vol_dist is not None and vol_dist <= SHORT_VOL_DIST_MIN
     ):

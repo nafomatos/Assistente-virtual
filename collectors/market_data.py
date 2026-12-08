@@ -231,6 +231,19 @@ def _compute_long_horizon(closes, returns, volumes, current_price: float) -> dic
     return out
 
 
+def _atr_pct_14d(hist, current_price: float) -> float | None:
+    """Mean true range over the last 14 days, as % of the current price."""
+    try:
+        highs = hist["High"].tail(14)
+        lows = hist["Low"].tail(14)
+        if len(highs) < 14 or not current_price:
+            return None
+        atr = float((highs - lows).mean())
+        return round(atr / current_price * 100.0, 2)
+    except Exception:
+        return None
+
+
 def fetch_market_data(ticker: str, lookback_days: int = 30) -> dict:
     """Fetch a compact snapshot of recent price/volume behavior plus news.
 
@@ -298,6 +311,7 @@ def fetch_market_data(ticker: str, lookback_days: int = 30) -> dict:
         "daily_return_pct":     daily_return_pct,
         "returns_mean_30d":     returns_mean_30d,
         "returns_std_30d":      returns_std_30d,
+        "atr_pct_14d":          _atr_pct_14d(hist, current_price),
         "returns_mean_200d":    returns_mean_200d,
         "returns_std_200d":     returns_std_200d,
         "price_series_summary": price_series_summary,

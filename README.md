@@ -39,7 +39,7 @@ Gmail SMTP requires an *App Password*, not your Google account password, when
 ## GitHub Actions (daily cron)
 
 Workflow file: `.github/workflows/daily_radar.yml`. It runs every day at
-**06:00 UTC** (08:00 Berlin CEST / 07:00 Berlin CET) and can also be
+**20:00 UTC** (22:00 Berlin CEST / 21:00 Berlin CET) and can also be
 triggered manually from the Actions tab (*Run workflow*).
 
 ### Configure repository secrets
