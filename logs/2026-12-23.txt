@@ -8,43 +8,43 @@ ACTIVE POSITIONS
 ARTIFICIAL PRICE RADAR — Daily Report 2026-12-23
 ========================================================================
 Macro context — Fear & Greed: 10/100 — Extreme Fear (-2 vs yesterday, deteriorating)
-               VIX Structure: Contango (0.86) — normal term structure
+               VIX Structure: Contango (0.82) — normal term structure
                Buffett Indicator: 222% — Extreme (historical avg ~120%)
-Coverage — 27 tickers processed · 1 red · 1 amber · 25 filtered
-  [RED]:   ZS=F
-  [AMBER]: XRX
-  skipped: NVDA, TSLA, AAPL, AMZN, GOOGL, PLTR, RKLB, ASTS, MU, SOFI, MSTR, RDDT, GLD, SLV, CL=F, COPX, NG=F, SPY, QQQ, DTE, SPCX, AMD, VOO, VT, GOOG
+Coverage — 27 tickers processed · 1 red · 0 amber · 26 filtered
+  [RED]:   NG=F
+  [AMBER]: none
+  skipped: NVDA, TSLA, AAPL, AMZN, GOOGL, PLTR, RKLB, ASTS, MU, SOFI, MSTR, RDDT, GLD, SLV, CL=F, COPX, ZS=F, SPY, SPCX, QQQ, DTE, AMD, SNDK, META, GOOG, ET
 ========================================================================
 
 [TICKER ALERT TIERS]
   TICKER | VOL | Z_30D | Z_200D | RSI | TIER/REASON
-  NVDA | 0.6x | -0.5 | -1.2 | 42 | SKIP: vol=0.6x (normal); z30=-0.5,z200=-1.2; RSI=42
-  TSLA | 0.5x | -0.0 | +0.0 | 55 | SKIP: vol=0.5x (normal); z30=-0.0,z200=+0.0; RSI=55
-  AAPL | 0.6x | -0.0 | -0.2 | 49 | SKIP: vol=0.6x (normal); z30=-0.0,z200=-0.2; RSI=49
-  AMZN | 0.9x | +0.5 | +0.5 | 63 | SKIP: vol=0.9x (normal); z30=+0.5,z200=+0.5; RSI=63
-  GOOGL | 0.6x | -0.1 | -0.0 | 54 | SKIP: vol=0.6x (normal); z30=-0.1,z200=-0.0; RSI=54
-  PLTR | 0.9x | -0.4 | -0.2 | 68 | SKIP: vol=0.9x (normal); z30=-0.4,z200=-0.2; RSI=68
-  RKLB | 0.8x | -1.4 | -1.3 | 49 | SKIP: vol=0.8x (normal); z30=-1.4,z200=-1.3; RSI=49
-  ASTS | 1.1x | -1.1 | -1.2 | 52 | SKIP: vol=1.1x (normal); z30=-1.1,z200=-1.2; RSI=52
-  MU | 0.7x | -0.5 | -0.6 | 51 | SKIP: vol=0.7x (normal); z30=-0.5,z200=-0.6; RSI=51
-  SOFI | 0.7x | +0.1 | -0.1 | 45 | SKIP: vol=0.7x (normal); z30=+0.1,z200=-0.1; RSI=45
-  MSTR | 1.1x | +1.4 | +1.2 | 35 | SKIP: vol=1.1x (normal); z30=+1.4,z200=+1.2; RSI=35
-  RDDT | 0.9x | +0.1 | +0.1 | 67 | SKIP: vol=0.9x (normal); z30=+0.1,z200=+0.1; RSI=67
-  GLD | 0.6x | -0.0 | -0.2 | 40 | SKIP: vol=0.6x (normal); z30=-0.0,z200=-0.2; RSI=40
-  SLV | 0.7x | -0.1 | -0.3 | 38 | SKIP: vol=0.7x (normal); z30=-0.1,z200=-0.3; RSI=38
-  CL=F | 0.0x | +1.2 | +0.8 | 52 | SKIP: vol=0.0x (normal); z30=+1.2,z200=+0.8; RSI=52
-  COPX | 0.4x | -0.1 | -0.3 | 41 | SKIP: vol=0.4x (normal); z30=-0.1,z200=-0.3; RSI=41
-  ZS=F | 1.1x | -2.2 | -2.1 | 53 | RED: macro_extreme(z30=-2.2,z200=-2.1)
-  NG=F | 0.0x | +0.2 | +0.3 | 50 | SKIP: vol=0.0x (normal); z30=+0.2,z200=+0.3; RSI=50
-  SPY | 0.7x | -0.2 | -0.4 | 52 | SKIP: vol=0.7x (normal); z30=-0.2,z200=-0.4; RSI=52
-  QQQ | 0.7x | -0.5 | -0.8 | 53 | SKIP: vol=0.7x (normal); z30=-0.5,z200=-0.8; RSI=53
-  DTE | 1.1x | +1.4 | +1.1 | 49 | SKIP: vol=1.1x (normal); z30=+1.4,z200=+1.1; RSI=49
-  SPCX | 0.6x | -0.4 | -0.2 | 58 | SKIP: vol=0.6x (normal); z30=-0.4,z200=-0.2; RSI=58
-  AMD | 0.7x | -0.9 | -1.2 | 51 | SKIP: vol=0.7x (normal); z30=-0.9,z200=-1.2; RSI=51
-  XRX | 4.8x | +1.3 | +2.0 | 63 | AMBER: vol=4.8x (anomalous)
-  VOO | 0.8x | -0.2 | -0.4 | 52 | SKIP: vol=0.8x (normal); z30=-0.2,z200=-0.4; RSI=52
-  VT | 0.7x | -0.1 | -0.3 | 49 | SKIP: vol=0.7x (normal); z30=-0.1,z200=-0.3; RSI=49
-  GOOG | 0.5x | +0.0 | +0.0 | 54 | SKIP: vol=0.5x (normal); z30=+0.0,z200=+0.0; RSI=54
+  NVDA | 0.6x | +0.0 | -0.1 | 46 | SKIP: vol=0.6x (normal); z30=+0.0,z200=-0.1; RSI=46
+  TSLA | 0.6x | +0.1 | +0.2 | 56 | SKIP: vol=0.6x (normal); z30=+0.1,z200=+0.2; RSI=56
+  AAPL | 0.5x | +0.1 | -0.0 | 50 | SKIP: vol=0.5x (normal); z30=+0.1,z200=-0.0; RSI=50
+  AMZN | 0.5x | +0.6 | +0.5 | 63 | SKIP: vol=0.5x (normal); z30=+0.6,z200=+0.5; RSI=63
+  GOOGL | 0.5x | -0.1 | -0.1 | 54 | SKIP: vol=0.5x (normal); z30=-0.1,z200=-0.1; RSI=54
+  PLTR | 0.9x | -0.1 | +0.0 | 69 | SKIP: vol=0.9x (normal); z30=-0.1,z200=+0.0; RSI=69
+  RKLB | 0.7x | -1.1 | -1.0 | 51 | SKIP: vol=0.7x (normal); z30=-1.1,z200=-1.0; RSI=51
+  ASTS | 0.9x | -1.6 | -1.9 | 49 | SKIP: vol=0.9x (normal); z30=-1.6,z200=-1.9; RSI=49
+  MU | 0.5x | -0.6 | -0.7 | 51 | SKIP: vol=0.5x (normal); z30=-0.6,z200=-0.7; RSI=51
+  SOFI | 0.7x | +0.8 | +0.6 | 49 | SKIP: vol=0.7x (normal); z30=+0.8,z200=+0.6; RSI=49
+  MSTR | 0.8x | +1.3 | +1.2 | 35 | SKIP: vol=0.8x (normal); z30=+1.3,z200=+1.2; RSI=35
+  RDDT | 0.6x | +0.4 | +0.4 | 68 | SKIP: vol=0.6x (normal); z30=+0.4,z200=+0.4; RSI=68
+  GLD | 0.5x | +0.2 | +0.1 | 41 | SKIP: vol=0.5x (normal); z30=+0.2,z200=+0.1; RSI=41
+  SLV | 0.6x | +0.2 | +0.1 | 39 | SKIP: vol=0.6x (normal); z30=+0.2,z200=+0.1; RSI=39
+  CL=F | 0.0x | -1.4 | -1.0 | 46 | SKIP: vol=0.0x (normal); z30=-1.4,z200=-1.0; RSI=46
+  COPX | 0.5x | +0.4 | +0.2 | 44 | SKIP: vol=0.5x (normal); z30=+0.4,z200=+0.2; RSI=44
+  ZS=F | 0.9x | +1.2 | +1.1 | 59 | SKIP: vol=0.9x (normal); z30=+1.2,z200=+1.1; RSI=59
+  NG=F | 0.0x | -2.5 | -3.6 | 40 | RED: macro_extreme(z30=-2.5,z200=-3.6)
+  SPY | 0.5x | +0.3 | +0.3 | 54 | SKIP: vol=0.5x (normal); z30=+0.3,z200=+0.3; RSI=54
+  SPCX | 0.8x | +0.6 | +0.4 | 62 | SKIP: vol=0.8x (normal); z30=+0.6,z200=+0.4; RSI=62
+  QQQ | 0.6x | -0.1 | -0.1 | 56 | SKIP: vol=0.6x (normal); z30=-0.1,z200=-0.1; RSI=56
+  DTE | 0.6x | +2.3 | +2.0 | 53 | SKIP: vol=0.6x (normal); z30=+2.3,z200=+2.0; RSI=53
+  AMD | 0.4x | -0.6 | -0.8 | 53 | SKIP: vol=0.4x (normal); z30=-0.6,z200=-0.8; RSI=53
+  SNDK | 0.6x | -0.6 | -0.7 | 42 | SKIP: vol=0.6x (normal); z30=-0.6,z200=-0.7; RSI=42
+  META | 0.5x | +0.2 | +0.3 | 68 | SKIP: vol=0.5x (normal); z30=+0.2,z200=+0.3; RSI=68
+  GOOG | 0.4x | -0.1 | -0.1 | 54 | SKIP: vol=0.4x (normal); z30=-0.1,z200=-0.1; RSI=54
+  ET | 1.0x | -0.0 | -0.0 | 52 | SKIP: vol=1.0x (normal); z30=-0.0,z200=-0.0; RSI=52
 [SYSTEM PROMPT — paste everything below together into Claude.ai]
 
 You are a Senior Quantitative Analyst specializing in market microstructure and behavioral finance. Your task is to analyze flagged assets to distinguish between institutional flows and retail irrationality.
@@ -162,58 +162,34 @@ Constraints:
 [ASSETS WITH NON-TRIVIAL SIGNALS]
 
 ------------------------------------------------------------------------
-Asset: [RED] ZS=F (Soybeans)
+Asset: [RED] NG=F (Natural Gas)
 
 Market signals:
-- Volume: normal (1.09x 30d avg)
-- Price velocity: extreme (z_30d: -2.21, z_200d: -2.06, direction: down, macro_extreme: True) ⚠ macro_extreme
-- RSI-14: 53.4 (normal)
-- Current price: $1,265.75 (-2.28% today)
+- Volume: normal (0.0x 30d avg)
+- Price velocity: blowout (z_30d: -2.51, z_200d: -3.61, direction: down, macro_extreme: True) ⚠ macro_extreme
+- RSI-14: 40.1 (normal)
+- Current price: $3.19 (-10.92% today)
 
 Recent news (last 3):
-1. "Soybean Rally into the Weekend with South American Weather Forecasts" — Barchart, 97.1h ago
-2. "Soybean Pushing Fresh Strength to Friday AM Trade" — Barchart, 106.6h ago
-3. "Soybean Lead the Bulls Charge on Thursday" — Barchart, 121.2h ago
-
-Social signals (social_heat_z: +2.5):
-- StockTwits: n/a
-- YouTube: heat=elevated, tone=bullish, top="Soybeans SURGE to 2-Month High...Is Brazil&#39;s Crop in Tro" (24k views)
-- Twitter: n/a
-
-Long-horizon context (v2, observe only — not a classification gate):
-- Ext vs 200d MA: +4.5% (sustained: 0/60d)
-- 6m return: +14.2% | Acceleration (30d/6m): 0.50
-- Vol distribution (down÷up, last 20d): 0.66 (buying pressure)
-- 2y peak drawdown: -4.7% (65d since peak)
-------------------------------------------------------------------------
-Asset: [AMBER] XRX (XRX)
-
-Market signals:
-- Volume: anomalous (4.81x 30d avg)
-- Price velocity: extreme (z_30d: 1.26, z_200d: 2.04, direction: up, macro_extreme: False)
-- RSI-14: 62.9 (normal)
-- Current price: $1.25 (+16.82% today)
-
-Recent news (last 3):
-1. "Xerox Stock Surges On Unexpected Twist" — GuruFocus.com, 6.1h ago
-2. "BC-Most Active Stocks" — Associated Press, 8.7h ago
-3. "Chip stocks slide as surprising winners emerge" — Yahoo Finance Video, 9.2h ago
+1. "Sector Update: Energy Stocks Edge Higher Late Afternoon" — MT Newswires, 2.9h ago
+2. "Why Is BP (LSE:BP.) Entering Venezuela’s Offshore Gas Market Now?" — Simply Wall St., 4.8h ago
+3. "Sector Update: Energy Stocks Edge Higher in Afternoon Trading" — MT Newswires, 4.9h ago
 
 Social signals (social_heat_z: n/a):
 - StockTwits: n/a
-- YouTube: heat=elevated, tone=bullish, top="Xerox Stock Is Dangerously Cheap – But There&#39;s a Catch!" (25 views)
+- YouTube: heat=explosive, tone=bearish, top="Iran Shuts Government Offices Again as Gas Runs Short: Is th" (15k views)
 - Twitter: n/a
 
 Long-horizon context (v2, observe only — not a classification gate):
-- Ext vs 200d MA: -46.0% (sustained: 0/60d)
-- 6m return: -60.2% | Acceleration (30d/6m): 0.00
-- Vol distribution (down÷up, last 20d): 0.86 (buying pressure)
-- 2y peak drawdown: -87.3% (481d since peak)
+- Ext vs 200d MA: +5.4% (sustained: 0/60d)
+- 6m return: -4.6% | Acceleration (30d/6m): 0.00
+- Vol distribution (down÷up, last 20d): 0.98 (buying pressure)
+- 2y peak drawdown: -57.3% (228d since peak)
 
 ========================================================================
 [INSTRUCTION]
 
-Analyze each of the 2 asset(s) above and respond using the exact two-section format from the system prompt: a HUMAN_SUMMARY: section followed by a JSON_OUTPUT: section containing a single JSON array. Each element of the array must follow this exact schema:
+Analyze each of the 1 asset(s) above and respond using the exact two-section format from the system prompt: a HUMAN_SUMMARY: section followed by a JSON_OUTPUT: section containing a single JSON array. Each element of the array must follow this exact schema:
 
 {
   "ticker": "...",
