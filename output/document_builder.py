@@ -35,6 +35,12 @@ def is_null_data(signals: dict) -> bool:
     ratio AND z30 == 0 AND z200 == 0 AND no 200d history. Such a ticker has
     no real signal — NaN volume must not be allowed to read as "extreme" and
     solo-trigger RED."""
+    # Defense in depth: a ticker without a valid current price has no
+    # real signal, whatever its volume says. (The collector now rejects
+    # NaN prices, but cached/legacy signal dicts must not alert either.)
+    price = (signals.get("market") or {}).get("current_price")
+    if price is None or not isinstance(price, (int, float)) or not math.isfinite(price) or price <= 0:
+        return True
     ratio = signals["volume"].get("ratio")
     ratio_null = ratio is None or (isinstance(ratio, float) and math.isnan(ratio))
     if not ratio_null:

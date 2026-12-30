@@ -14,6 +14,7 @@ do not affect the alert-tier gates.
 from __future__ import annotations
 
 import logging
+import math
 import time
 from typing import Any
 
@@ -262,8 +263,20 @@ def fetch_market_data(ticker: str, lookback_days: int = 30) -> dict:
     volumes = hist["Volume"]
 
     current_price  = float(closes.iloc[-1])
+    # yfinance sometimes returns a partial last row (Volume present,
+    # Close = NaN). A NaN/non-positive price must never enter the
+    # pipeline: comparisons against NaN are all False, so no gate
+    # downstream would stop it and volume alone could solo-trigger
+    # an alert (XRX 2026-12-30, ASTS 2026-12-22). Raise so the
+    # caller skips this ticker for the day.
+    if not math.isfinite(current_price) or current_price <= 0:
+        raise ValueError(f"invalid current price for {ticker}: {current_price!r}")
     previous_close = float(closes.iloc[-2]) if len(closes) >= 2 else current_price
+    if not math.isfinite(previous_close) or previous_close <= 0:
+        previous_close = current_price
     current_volume = float(volumes.iloc[-1])
+    if not math.isfinite(current_volume):
+        current_volume = 0.0
 
     # Short-window volume average (exclude today).
     # Fix 1: filter exact-zero days — contract rolls in yfinance futures data
@@ -280,6 +293,8 @@ def fetch_market_data(ticker: str, lookback_days: int = 30) -> dict:
     vol_short_nz = vol_short[vol_short > 0]
     avg_volume_10d = float(vol_short_nz.mean()) if len(vol_short_nz) > 0 else 0.0
     avg_volume_30d = max(avg_volume_30d, avg_volume_10d)
+    if not math.isfinite(avg_volume_30d):
+        avg_volume_30d = 0.0
 
     returns = closes.pct_change().dropna()
     returns_mean_30d,  returns_std_30d  = _returns_stats(returns, lookback_days)
@@ -297,7 +312,11 @@ def fetch_market_data(ticker: str, lookback_days: int = 30) -> dict:
         "max":   float(window.max()),
     }
 
-    closes_recent = [float(x) for x in closes.tail(CLOSES_TAIL_FOR_RSI).tolist()]
+    closes_recent = [
+        float(x)
+        for x in closes.tail(CLOSES_TAIL_FOR_RSI).tolist()
+        if math.isfinite(float(x))
+    ]
     recent_news = _fetch_news(tk, max_items=3)
 
     long_horizon = _compute_long_horizon(closes, returns, volumes, current_price)
