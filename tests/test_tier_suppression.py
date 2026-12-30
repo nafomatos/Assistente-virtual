@@ -36,6 +36,7 @@ def _signals(
             "classification": "normal",
             "direction": "flat",
         },
+        "market": {"current_price": 100.0},
         "rsi": {"rsi": rsi, "classification": "normal"} if rsi is not None else {"rsi": None, "classification": "normal"},
         "sentiment": None,
     }
